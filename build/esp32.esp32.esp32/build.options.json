@@ -1,0 +1,9 @@
+{
+  "additionalFiles": "",
+  "compiler.optimization_flags": "-Os",
+  "customBuildProperties": "",
+  "fqbn": "esp32:esp32:esp32:PartitionScheme=min_spiffs",
+  "hardwareFolders": "/Users/meinanwalt/Library/Arduino15/packages/esp32/hardware/esp32/4.0.0,/Users/meinanwalt/Library/Arduino15/packages/esp32/hardware/esp32/4.0.0",
+  "otherLibrariesFolders": "/Users/meinanwalt/Arduino/libraries",
+  "sketchLocation": "/Users/meinanwalt/llama_pdf_chat/ble_sniffer"
+}
