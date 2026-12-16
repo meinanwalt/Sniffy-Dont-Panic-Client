@@ -25,6 +25,7 @@
 #include <ESPmDNS.h>
 #include <Preferences.h>
 #include <esp_now.h>
+#include "oui_shared.h"  // GLEICHER Identitaets-Algorithmus wie DontPanik (16.12.26)
 #include <vector>
 #include <mutex>
 
@@ -158,6 +159,14 @@ class SniffCallbacks : public NimBLEScanCallbacks {
     rec.rssi = dev->getRSSI();
     rec.mac = dev->getAddress().toString();
     rec.name = dev->haveName() ? dev->getName() : "";
+    if (rec.name.length() == 0) {
+      // GLEICHER Algorithmus wie DontPanik (Peters Regel 16.12.26): kein
+      // GAP-Name -> Hersteller + MAC (oui_shared.h = identische Datenbasis
+      // fuer das Matching in der Liste).
+      String macStr = String(rec.mac.c_str());
+      String manu = lookupMacOui(toUpperMac(macStr));
+      rec.name = manu.length() ? (manu + " " + macStr).c_str() : macStr.c_str();
+    }
     if (dev->haveManufacturerData()) rec.manuf = dev->getManufacturerData();
     const std::vector<uint8_t>& pl = dev->getPayload();
     if (!pl.empty()) {
