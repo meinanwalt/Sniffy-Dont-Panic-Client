@@ -163,8 +163,8 @@ class SniffCallbacks : public NimBLEScanCallbacks {
       // GLEICHER Algorithmus wie DontPanik (Peters Regel 16.12.26): kein
       // GAP-Name -> Hersteller + MAC (oui_shared.h = identische Datenbasis
       // fuer das Matching in der Liste).
-      String macStr = String(rec.mac.c_str());
-      String manu = lookupMacOui(toUpperMac(macStr));
+      String macStr = toUpperMac(String(rec.mac.c_str()));  // gross wie DontPanik (16.12.26)
+      String manu = lookupMacOui(macStr);
       rec.name = manu.length() ? (manu + " " + macStr).c_str() : macStr.c_str();
     }
     if (dev->haveManufacturerData()) rec.manuf = dev->getManufacturerData();
